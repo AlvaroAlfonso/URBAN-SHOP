@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cache_store';
+const CACHE_NAME = 'cache_store_v2';
 const FILES = [
   // Archivos HTML
   "./index.html",
@@ -23,15 +23,15 @@ const FILES = [
   "./css/tienda.css",
 
   // Archivos JS
-  "./.dist/blog.js",
-  "./.dist/breadcrumbs.js",
-  "./.dist/cart.js",
-  "./.dist/detail.js",
-  "./.dist/formcontact.js",
-  "./.dist/hamburger.js",
-  "./.dist/landing.js",
-  "/.dist/accesibility.js",
-  "./.dist/search.js",
+  "./js/blog.js",
+  "./js/breadcrumbs.js",
+  "./js/cart.js",
+  "./js/detail.js",
+  "./js/formcontact.js",
+  "./js/hamburger.js",
+  "./js/landing.js",
+  "/js/accesibility.js",
+  "./js/search.js",
 
   // Archivo JS adicional
   "./script.js"

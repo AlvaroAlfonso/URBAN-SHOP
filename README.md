@@ -11,3 +11,11 @@
 ✨Arquitectura de Software: Diseñamos una arquitectura de software robusta y escalable, que permite la integración de APIs externas (pasarela de pago) y una API propia (suscripción con envío de correo electrónico de bienvenida).
 
 ✨Desarrollo Web: Implementamos el diseño y la arquitectura utilizando tecnologías web modernas, asegurando un rendimiento óptimo y una experiencia de usuario fluida.
+
+## Estado del pago
+
+El pago es una simulación: la tienda no cobra ni pide datos de pago. La primera versión se conectaba con Mercado Pago desde el navegador. Esa integración se retiró, porque una pasarela real necesita un servidor propio.
+
+## Equipo
+
+Proyecto académico de tres personas: [AlvaroAlfonso](https://github.com/AlvaroAlfonso), [Angaru2809](https://github.com/Angaru2809) y PaulinaGomez-Xm.

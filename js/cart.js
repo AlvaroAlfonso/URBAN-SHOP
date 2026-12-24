@@ -2,84 +2,44 @@
 let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
 let total = 0;
 
-// Configuración de Mercado Pago
-const publicKey = 'PUBLIC_KEY_RETIRADA';
-
-// Función para inicializar Mercado Pago
-function inicializarMercadoPago() {
-  if (typeof MercadoPago === 'undefined') {
-    console.error('MercadoPago SDK no está cargado');
-    return null;
-  }
-  return new MercadoPago(publicKey, {
-    locale: 'es-CO'
+// Pago simulado: no llama a ninguna pasarela ni pide datos de pago.
+// Una pasarela real necesita un servidor que guarde la clave privada.
+function simularPago(productos, alConfirmar) {
+  const totalCompra = productos.reduce((acc, p) => acc + Number(p.precio) * Number(p.cantidad), 0);
+  const dialogo = document.createElement('dialog');
+  dialogo.setAttribute('aria-labelledby', 'titulo-pago');
+  dialogo.style.cssText = 'max-width:420px;width:calc(100% - 32px);box-sizing:border-box;margin:auto;padding:24px;border:0;border-radius:8px;background:#fff;color:#111;font-family:Inter,sans-serif;line-height:1.5;text-align:left';
+  dialogo.innerHTML = `
+    <h2 id="titulo-pago" style="margin:0 0 12px;font:700 22px Inter,sans-serif;color:#111">Pago simulado</h2>
+    <p style="margin:0 0 12px;color:#111">Esta tienda es un proyecto académico. No se cobra nada y no pedimos datos de pago.</p>
+    <p style="margin:0 0 20px;color:#111">Total: <strong data-total></strong></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button type="button" data-confirmar style="padding:12px 18px;border:0;border-radius:4px;background:#096C91;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer">Simular compra</button>
+      <button type="button" data-cancelar style="padding:12px 18px;border:1px solid #555;border-radius:4px;background:#fff;color:#111;font:16px Inter,sans-serif;cursor:pointer">Volver</button>
+    </div>`;
+  dialogo.querySelector('[data-total]').textContent = `$${totalCompra.toLocaleString('es-CO')} COP`;
+  dialogo.querySelector('[data-cancelar]').addEventListener('click', () => dialogo.close());
+  dialogo.querySelector('[data-confirmar]').addEventListener('click', () => {
+    dialogo.close();
+    if (alConfirmar) alConfirmar();
+    mostrarNotificacion('Compra simulada. No se realizó ningún cobro.');
   });
+  dialogo.addEventListener('close', () => dialogo.remove());
+  document.body.appendChild(dialogo);
+  dialogo.showModal();
 }
 
-// Función para manejar el checkout
-async function manejarCheckout() {
-  console.log('Iniciando checkout...');
-
+function manejarCheckout() {
   if (carrito.length === 0) {
     mostrarNotificacion('Tu carrito está vacío');
     return;
   }
-
-  const mp = inicializarMercadoPago();
-  if (!mp) {
-    mostrarNotificacion('Error al cargar el sistema de pagos');
-    return;
-  }
-
-  try {
-    mostrarNotificacion('Preparando pago...');
-
-    const items = carrito.map(producto => ({
-      title: producto.nombre,
-      unit_price: Number(producto.precio),
-      quantity: Number(producto.cantidad),
-      currency_id: 'COP',
-      description: producto.descripcion || producto.nombre
-    }));
-
-    console.log('Items para pago:', items);
-
-    const preference = {
-      items,
-      back_urls: {
-        success: window.location.href + "?status=success",
-        failure: window.location.href + "?status=failure",
-        pending: window.location.href + "?status=pending"
-      },
-      auto_return: 'approved',
-      external_reference: `URBANSHOP_${Date.now()}`
-    };
-
-    const response = await fetch('https://api.mercadopago.com/checkout/preferences', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ACCESS_TOKEN_RETIRADO'
-      },
-      body: JSON.stringify(preference)
-    });
-
-    const data = await response.json();
-
-    if (data.id) {
-      mp.checkout({
-        preference: {
-          id: data.id
-        },
-        autoOpen: true
-      });
-    } else {
-      mostrarNotificacion('Error creando la preferencia de pago');
-    }
-  } catch (error) {
-    console.error('Error en checkout:', error);
-    mostrarNotificacion('Error al procesar el pago: ' + error.message);
-  }
+  simularPago(carrito, () => {
+    carrito = [];
+    guardarCarrito();
+    actualizarCarrito();
+    cerrarCarrito();
+  });
 }
 
 // Funciones del carrito
@@ -219,19 +179,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnFinalizar = document.querySelector('.btn-finalizar');
   if (btnFinalizar) {
     btnFinalizar.addEventListener('click', manejarCheckout);
-  }
-  
-  // Verificar estado de pago en la URL
-  const urlParams = new URLSearchParams(window.location.search);
-  const status = urlParams.get('status');
-  
-  if (status === 'success') {
-    mostrarNotificacion('¡Pago exitoso! Gracias por tu compra');
-    // Vaciar carrito después de compra exitosa
-    carrito = [];
-    guardarCarrito();
-    actualizarCarrito();
-  } else if (status === 'failure') {
-    mostrarNotificacion('Hubo un problema con tu pago. Por favor intenta nuevamente');
   }
 });

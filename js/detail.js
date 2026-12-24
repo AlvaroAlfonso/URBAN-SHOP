@@ -26,13 +26,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 actualizarBreadcrumbs(producto.nombre);
 
                 // Botón de "Compra rápida"
-                document.getElementById('btn-mercadopago').addEventListener('click', function () {
-                    iniciarPagoMercadoPago(producto);
+                document.getElementById('btn-compra-rapida').addEventListener('click', function () {
+                    simularPago([{ nombre: producto.nombre, precio: producto.precio, cantidad: 1 }]);
                 });
 
                 // Agregar al carrito
                 document.getElementById('btn-agregar-carrito').addEventListener('click', function () {
-                    agregarAlCarrito(producto);
+                    const talla = document.getElementById('talla').value || null;
+                    agregarAlCarrito(producto.nombre, producto.precio, producto.imagen, null, talla);
                 });
 
             } else {
@@ -62,53 +63,4 @@ function actualizarBreadcrumbs(nombreProducto) {
     `;
 
     breadcrumbsContainer.innerHTML = breadcrumbsHTML; // Reemplazar el contenido de los breadcrumbs
-}
-
-// Función para iniciar el pago con Mercado Pago
-function iniciarPagoMercadoPago(producto) {
-    const mp = new MercadoPago('PUBLIC_KEY_RETIRADA', {
-        locale: 'es-CO'
-    });
-
-    const preference = {
-        items: [{
-            title: producto.nombre,
-            unit_price: producto.precio,
-            quantity: 1,
-            currency_id: 'COP',
-            description: producto.descripcion
-        }],
-        back_urls: {
-            success: window.location.href + "?status=success",
-            failure: window.location.href + "?status=failure",
-            pending: window.location.href + "?status=pending"
-        },
-        auto_return: 'approved',
-        external_reference: `URBANSHOP_${Date.now()}`
-    };
-
-    fetch('https://api.mercadopago.com/checkout/preferences', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ACCESS_TOKEN_RETIRADO'
-        },
-        body: JSON.stringify(preference)
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.id) {
-            mp.checkout({
-                preference: {
-                    id: data.id
-                },
-                autoOpen: true
-            });
-        } else {
-            console.error("Error creando la preferencia de pago");
-        }
-    })
-    .catch(error => {
-        console.error('Error en el proceso de pago:', error);
-    });
 }
