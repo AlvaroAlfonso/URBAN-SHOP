@@ -21,4 +21,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-console.log("es un ensayo estoy agregando un texto");

@@ -1,21 +1,47 @@
-💟💟 URBAN&SHOP (Desarrollador Web Full Stack & Diseñador UX/UI). 🩵🩵
+# Urban & Shop
 
-✨✨Es una plataforma de comercio electrónico dedicada a la venta de ropa urbana reciclada y sostenible. Este proyecto fue desarrollado como parte de un trabajo semestral para las materias de Diseño UX, Arquitectura de Software y Diseño Web. ✨✨
+Tienda en línea de moda urbana sostenible: catálogo, búsqueda, detalle de producto, carrito y pago simulado. Proyecto académico para las materias de Diseño UX, Arquitectura de Software y Diseño Web.
 
-✨✨Proceso de Desarrollo:
+**[Ver la tienda](https://proyect-urbanshop.netlify.app/)**
 
-✨Investigación: Realizamos una exhaustiva investigación de mercado para comprender las necesidades y preferencias de nuestro público objetivo, así como las tendencias en moda sostenible.
+![Página de inicio de Urban & Shop](docs/inicio.webp)
 
-✨Diseño UX: Creamos diseños de interfaz de usuario (UI) y experiencia de usuario (UX) en Figma, asegurando una navegación intuitiva y una experiencia de compra agradable. Se aplicaron principios de usabilidad para garantizar que la plataforma sea fácil de usar para todos los usuarios.
+## Qué se puede hacer
 
-✨Arquitectura de Software: Diseñamos una arquitectura de software robusta y escalable, que permite la integración de APIs externas (pasarela de pago) y una API propia (suscripción con envío de correo electrónico de bienvenida).
+- Buscar productos y consultar su detalle, con selección de talla.
+- Armar un carrito que se conserva al cerrar el navegador.
+- Completar una compra simulada. No cobra ni pide datos de pago.
+- Cambiar el tamaño del texto y activar el alto contraste.
+- Navegar desde el celular, con un menú adaptado.
 
-✨Desarrollo Web: Implementamos el diseño y la arquitectura utilizando tecnologías web modernas, asegurando un rendimiento óptimo y una experiencia de usuario fluida.
+![Detalle de un producto](docs/producto.webp)
 
-## Estado del pago
+## Tecnologías
 
-El pago es una simulación: la tienda no cobra ni pide datos de pago. La primera versión se conectaba con Mercado Pago desde el navegador. Esa integración se retiró, porque una pasarela real necesita un servidor propio.
+HTML, CSS y JavaScript sin frameworks. El catálogo se carga desde `products.json`, el carrito se guarda en `localStorage` y un *service worker* almacena las páginas para abrirlas sin conexión.
+
+```
+index.html      Página de inicio
+pages/          Tienda, detalle, blog, contacto y demás páginas
+js/             Un archivo por función: carrito, búsqueda, accesibilidad…
+css/            Estilos de cada página
+products.json   Catálogo
+sw.js           Service worker
+```
+
+## Ejecutar en local
+
+```bash
+python -m http.server 5500
+```
+
+Abre `http://localhost:5500`.
 
 ## Equipo
 
-Proyecto académico de tres personas: [AlvaroAlfonso](https://github.com/AlvaroAlfonso), [Angaru2809](https://github.com/Angaru2809) y PaulinaGomez-Xm.
+Proyecto de tres personas: [AlvaroAlfonso](https://github.com/AlvaroAlfonso), [Angaru2809](https://github.com/Angaru2809) y PaulinaGomez-Xm.
+
+## Limitaciones
+
+- El pago es simulado: una pasarela real necesita un servidor propio.
+- La suscripción del formulario de contacto usa una API que no está publicada.
